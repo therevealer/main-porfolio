@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emmanuel Aguchukwu — Technical Writer </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --base:    #0A0A0F;
+      --surface: #1A1A24;
+      --border:  #2D2D3D;
+      --text:    #E8E6E1;
+      --muted:   #8A8799;
+      --accent:  #5B6BF8;
+      --accent-dim: rgba(91, 107, 248, 0.12);
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--base);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── EYEBROW LABELS ── */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform : uppercase;
+      margin-bottom: 40px;
+      display: block;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      padding-top: 180px;
+      padding-bottom: 96px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner { width: 100%; }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+
+    /* Bare prompt line */
+    .prompt-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      height: 36px;
+    }
+
+    .prompt-chevron {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    #typewriter {
+      font-family: var(--font-body);
+      font-size: 22px;
+      color: var(--text);
+      font-weight: 400;
+      white-space: nowrap;  
+      overflow: hidden;     
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-bio {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .hero-bio strong { color: var(--text); font-weight: 500; }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0;
+      padding: 14px 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* ── WORK EXPERIENCE ── */
+    .work-item {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .work-item:last-child { border-bottom: none; }
+
+    .work-company {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .work-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .work-desc {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.65;
+    }
+
+    .work-period {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-top: 4px;
+    }
+
+    /* ── TAGS ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 3px 9px;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 48px;
+    }
+
+    /* ── CARDS (projects / docs) ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: var(--accent); }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .card:hover .card-link { opacity: 1; }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    /* ── WRITING ── */
+    .article-list { display: grid; gap: 0; }
+
+    .article-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+
+    .article-item:last-child { border-bottom: none; }
+
+    .article-item:hover .article-title { color: var(--accent); }
+
+    .article-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.15s;
+      margin-bottom: 4px;
+    }
+
+    .article-pub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .article-arrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      transition: color 0.15s, transform 0.15s;
+    }
+
+    .article-item:hover .article-arrow {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      border-bottom: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 8px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 22px;
+      transition: border-color 0.2s;
+    }
+
+    .contact-link:hover { border-color: var(--accent); }
+
+    .contact-icon {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      width: 28px;
+    }
+
+    .contact-label {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .contact-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── AUDIT GRID ── */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .audit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 32px 32px;
+      position: relative;
+      overflow: hidden;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+
+    .audit-card:hover { border-color: var(--accent); }
+
+    .audit-count {
+      font-family: var(--font-mono);
+      font-size: 72px;
+      font-weight: 500;
+      color: var(--accent);
+      opacity: 0.15;
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    @media (max-width: 640px) {
+      .audit-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .cursor { animation: none; }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .work-item { grid-template-columns: 1fr; }
+      .work-period { margin-top: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">~/revealer</span>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#work">work</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#docs">docs</a></li>
+      <li><a href="#writing">writing</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO / ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="eyebrow">// 01 about me  </span>
+        <h1 class="hero-name reveal">Emmanuel<br>Aguchukwu</h1>
+
+        <div class="prompt-line reveal">
+          <span class="prompt-chevron">&gt;</span>
+          <span id="typewriter"></span><span class="cursor"></span>
+        </div>
+
+        <p class="hero-bio reveal">
+       I build structured knowledge systems for developers and AI, combining documentation engineering, content strategy,
+       and context design to make complex APIs and platforms immediately usable.
+       Four years embedded in high-growth developer platforms, shipping API documentation, developer guides, and content reaching 100k+ readers.
+
+        </p>
+
+        <div class="hero-cta reveal">
+          <a href="#projects" class="btn btn-primary">View work</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK EXPERIENCE -->
+  <section id="work">
+    <div class="container">
+      <span class="eyebrow">// 02 work</span>
+      <h2 class="section-title reveal">Experience</h2>
+
+      <div class="work-item reveal">
+        <div>
+          <div class="work-company">Blockscout</div>
+          <div class="work-role"> Content Engineer </div>
+          <p class="work-desc">
+            Wrote documentation, developer guides, tutorials, and articles for the leading 
+            open-source EVM block explorer. Covered smart contract exploration, 
+            ENS integration, wallet connections, and gas tracking — reaching 
+            100k+ developers across the Blockscout ecosystem.
+          </p>
+          <div class="tags">
+            <!-- <span class="tag">EVM</span>
+            <span class="tag">OpenAPI</span>
+            <span class="tag">Block Explorer</span>
+            <span class="tag">Docusaurus</span> -->
+          </div>
+        </div>
+        <span class="work-period">2025 - 2026</span>
+      </div>
+
+      <div class="work-item reveal">
+        <div>
+          <div class="work-company">Mode Network</div>
+          <div class="work-role"> Technical Writer </div>
+          <p class="work-desc">
+            Created developer onboarding content and technical guides for an OP Stack L2.
+            Covered bridging, sequencer architecture, and DeFi protocol integrations targeting
+            builders migrating from mainnet.
+          </p>
+          <div class="tags">
+            <!-- <span class="tag">L2</span>
+            <span class="tag">OP Stack</span>
+            <span class="tag">DeFi</span> -->
+          </div>
+        </div>
+        <span class="work-period">2024</span>
+      </div>
+
+      <div class="work-item reveal">
+        <div>
+          <div class="work-company">Alchemy</div>
+          <div class="work-role">Technical Writer </div>
+          <p class="work-desc">
+            Wrote guides, tutorials, and documentation for both developers and 
+            everyday crypto users onboarding onto Alchemy's platform. Covered 
+            RPC methods, SDK integration, and beginner-friendly walkthroughs 
+            for Ethereum and multichain workflows.
+          </p>
+          <div class="tags">
+            <!-- <span class="tag">RPC APIs</span>
+            <span class="tag">SDK</span>
+            <span class="tag">Node Infrastructure</span> -->
+          </div>
+        </div>
+        <span class="work-period">2023</span>
+      </div>
+
+      <div class="work-item reveal">
+        <div>
+          <div class="work-company">Chainstack</div>
+          <div class="work-role"> Developer content writer </div>
+          <p class="work-desc">
+            Wrote developer guides and tutorials for a multichain node provider,
+            helping developers integrate and query blockchain nodes across Ethereum,
+            Solana, BNB Chain, and Polygon. Topics included indexing strategies,
+            webhook setup, and archive node queries.
+
+          </p>
+          <div class="tags">
+            <!-- <span class="tag">Multichain</span>
+            <span class="tag">Solana</span>
+            <span class="tag">Tutorials</span> -->
+          </div>
+        </div>
+        <span class="work-period">2022</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PORTFOLIO PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <span class="eyebrow">// 03 documentation</span>
+      <h2 class="section-title reveal"> Developer Portals </h2>
+
+      <div class="card-grid">
+
+        <div class="card reveal">
+          <div class="card-meta">Mintlify · OpenAPI · Diataxis</div>
+          <div class="card-header">
+            <div class="card-title">PipelineCI — CI/CD API Reference</div>
+            <a href="https://tpu-550fd223.mintlify.site/" class="card-link">view →</a>
+          </div>
+          <p class="card-desc">
+            Full documentation site for a fictional CI/CD platform. 20 REST API endpoints with
+            complete OpenAPI 3.1 spec, conceptual architecture docs, quickstart guides,
+            and webhook event reference. Built on Mintlify with custom theme tokens.
+          </p>
+          <div class="tags">
+            <span class="tag">OpenAPI</span>
+            <span class="tag">Mintlify</span>
+            <span class="tag">20 endpoints</span>
+          </div>
+        </div>
+
+        <!-- <div class="card reveal">
+          <div class="card-meta">Fern CLI · OpenAPI · Deployed</div>
+          <div class="card-header">
+            <div class="card-title">Provable API — ZK Proof Reference</div>
+            <a href="https://provable-api-docs.docs.buildwithfern.com" class="card-link">view →</a>
+          </div>
+          <p class="card-desc">
+            API reference for a zero-knowledge proof generation service. 15+ endpoints
+            covering proof submission, verification, circuit management, and async job
+            polling. Built with Fern CLI; spec-first, OpenAPI-generated.
+          </p>
+          <div class="tags">
+            <span class="tag">Fern CLI</span>
+            <span class="tag">ZK Proofs</span>
+            <span class="tag">OpenAPI</span>
+            <span class="tag">15+ endpoints</span>
+          </div>
+        </div>   -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCS PROJECTS -->
+  <section id="docs">
+    <div class="container">
+      <span class="eyebrow">// 04 documentation audits</span>
+      <h2 class="section-title reveal">Documentation Audit Reports </h2>
+
+      <div class="audit-grid">
+
+        <div class="audit-card reveal">
+          <div class="audit-count">01</div>
+          <div>
+            <div class="card-meta">voice API platform</div>
+            <div class="card-title" style="margin-bottom:12px;">KrosAI — Voice API Audit</div>
+            <p class="card-desc">Identified missing auth flows, undocumented error codes, and onboarding gaps across 23 issues with actionable fix recommendations. Led to an active docs engagement.</p>
+            <a href="https://github.com/therevealer/KrosAI-Audit" target="_blank" rel="noopener" class="card-link" style="opacity:1;">view report →</a>
+        </div>
+          <div class="tags">
+            <span class="tag">Voice API</span>
+            <span class="tag">23 issues</span>
+          </div>
+        </div>
+
+        <div class="audit-card reveal">
+          <div class="audit-count">02</div>
+          <div>
+            <div class="card-meta">GitHub-hosted · public audit</div>
+            <div class="card-title" style="margin-bottom:12px;">Gnosis Chain — Docs Audit</div>
+            <p class="card-desc">Identified a potentially exposed API key and flagged it privately before publishing the full report. Covered RPC references, validator guides, and bridge documentation gaps.</p>
+            <a href="https://github.com/therevealer/Gnosis-Chain-Docs-Audit" target="_blank" rel="noopener" class="card-link" style="opacity:1;">view report →</a>
+
+        </div>
+          <div class="tags">
+            <span class="tag">EVM L1</span>
+            <span class="tag">19 issues</span>
+          </div>
+        </div>
+
+         <div class="audit-card reveal">
+          <div class="audit-count">03</div>
+          <div>
+            <div class="card-meta">GitHub-hosted · public audit</div>
+            <div class="card-title" style="margin-bottom:12px;">Blockscout Docs Audit</div>
+            <p class="card-desc">14-issue audit of Blockscout's developer documentation — the leading open-source EVM block explorer. Covered API reference gaps, missing endpoint descriptions, and onboarding friction points.</p>
+            <a href="https://github.com/therevealer/Blockscout-Docs-Audit" target="_blank" rel="noopener" class="card-link" style="opacity:1;">view report →</a>
+
+        </div>
+          <div class="tags">
+            <span class="tag">14 issues</span>
+          </div>
+        </div>
+
+
+        <div class="audit-card reveal">
+          <div class="audit-count">04</div>
+          <div>
+            <div class="card-meta">Aleo </div>
+            <div class="card-title" style="margin-bottom:12px;">Aleo — Developer Docs Audit</div>
+            <p class="card-desc">Proactive audit identifying gaps in ZK circuit authoring guides, SDK setup friction, and missing error reference coverage across the developer portal.</p>
+            <a href="https://github.com/therevealer/aleo-docs-audit" target="_blank" rel="noopener" class="card-link" style="opacity:1;">view report →</a>
+        </div>
+          <div class="tags">
+            <span class="tag">ZK</span>
+            <span class="tag">19 issues</span>
+            
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing">
+    <div class="container">
+      <span class="eyebrow">// 05 writing</span>
+      <h2 class="section-title reveal">Articles</h2>
+
+      <div class="article-list">
+
+        <a href="https://www.blog.blockscout.com/how-to-set-up-mcp-ai-onchain-data-block-explorer/" class="article-item reveal">
+          <div>
+            <div class="article-title">Blockscout MCP: Connecting AI to Onchain Data</div>
+            <div class="article-pub">Blockscout</div>
+          </div>
+          <span class="article-arrow">→</span>
+        </a>
+
+        <a href="https://revealer.substack.com/p/api-types-explained-rest-vs-graphql" class="article-item reveal">
+          <div>
+            <div class="article-title">API Types Explained: REST vs GraphQL vs gRPC vs WebSocket</div>
+            <div class="article-pub">Substack</div>
+          </div>
+          <span class="article-arrow">→</span>
+        </a>
+
+        <a href="https://www.alchemy.com/overviews/metaplex-fusion" class="article-item reveal">
+          <div>
+            <div class="article-title"> Metaplex Fusion </div>
+            <div class="article-pub">Alchemy</div>
+          </div>
+          <span class="article-arrow">→</span>
+        </a>
+
+        <a href="https://www.blog.blockscout.com/how-to-deploy-with-hardhat-and-verify-your-smart-contract-with-the-blockscout-ui/" class="article-item reveal">
+          <div>
+            <div class="article-title">How to Deploy with Hardhat and Verify Your Smart Contract with the Blockscout UI</div>
+            <div class="article-pub">Blockscout</div>
+          </div>
+          <span class="article-arrow">→</span>
+        </a>
+
+        <a href="https://www.blog.blockscout.com/ens-name-domains-ethereum-name-service-lookup/" class="article-item reveal">
+          <div>
+            <div class="article-title">Ethereum Name Service (ENS): How to Search and Explore ENS Domains</div>
+            <div class="article-pub">Blockscout</div>
+          </div>
+          <span class="article-arrow">→</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <span class="eyebrow">// 06 contact</span>
+      <h2 class="section-title reveal">Let's talk</h2>
+      <p class="hero-bio reveal" style="margin-bottom: 36px;">
+        Open to full-time roles, contracts, and freelance technical writing engagements,
+        especially in developer tooling, AI agent platforms and Web3 infrastructure.
+      </p>
+
+      <div class="contact-grid reveal">
+        <a href="mailto:therevealerdev@gmail.com" class="contact-link">
+          <span class="contact-icon">[✉]</span>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-sub">therevealerdev@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/therevealer" class="contact-link" target="_blank" rel="noopener">
+          <span class="contact-icon">[in]</span>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-sub">therevealer</div>
+          </div>
+        </a>
+        <a href="https://github.com/therevealer" class="contact-link" target="_blank" rel="noopener">
+          <span class="contact-icon">[gh]</span>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-sub">therevealer</div>
+          </div>
+        </a>
+        <a href="https://flowcv.com/resume/hv3dms0pm29k" class="contact-link">
+          <span class="contact-icon">[↓]</span>
+          <div>
+            <div class="contact-label">Resume</div>
+            <div class="contact-sub">download PDF</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-note">Emmanuel Aguchukwu · <span id="year"></span></span>
+        <span class="footer-note">built with intention</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── YEAR ──
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── TYPEWRITER ──
+    const roles = [
+      'content engineer.',
+      'documentation engineer.',
+      'context engineer.',
+      
+    ];
+    const el = document.getElementById('typewriter');
+    let roleIdx = 0, charIdx = 0, deleting = false;
+
+    function type() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        el.textContent = current.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(type, 1800);
+          return;
+        }
+        setTimeout(type, 60);
+      } else {
+        el.textContent = current.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(type, 300);
+          return;
+        }
+        setTimeout(type, 30);
+      }
+    }
+
+    setTimeout(type, 800);
+
+    // ── SCROLL REVEAL ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
